@@ -160,6 +160,11 @@ body{font-family:var(--font-body);background:#0d0a05;color:var(--ink);min-height
 .prep-counter-detail{font-family:var(--font-body);font-style:italic;font-size:.8rem;color:var(--ink3);}
 .prep-counter-adjust{display:flex;align-items:center;gap:.4rem;}
 .prep-counter-adjust-label{font-family:var(--font-title);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);}
+.spellcasting-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem;align-items:end;}
+.spell-stat-hint{font-family:var(--font-body);font-style:italic;font-size:.72rem;color:var(--ink3);min-height:1.2em;margin-top:2px;}
+.spell-stat-hint.modified{color:var(--gold);}
+.spell-stat-hint button{margin-left:.3rem;}
+@media(max-width:480px){.spellcasting-row{grid-template-columns:1fr 1fr;}.spellcasting-row .field{grid-column:1/-1;}}
 .spell-level-section{margin-bottom:.75rem;}
 .spell-level-header{display:flex;align-items:center;gap:.75rem;padding:.4rem .75rem;background:var(--parchment3);border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--border2);cursor:pointer;}
 .spell-level-header:hover{background:var(--parchment2);}
@@ -478,6 +483,34 @@ body{font-family:var(--font-body);background:#0d0a05;color:var(--ink);min-height
       <div class="spell-search-wrap">
         <input type="text" class="spell-search" id="spell-search-input" placeholder="Chercher parmi les 477 sorts D&amp;D 5e…" oninput="searchSpells(this.value)" autocomplete="off">
         <div class="suggestions-list" id="spell-suggestions"></div>
+      </div>
+    </div>
+  <!-- INCANTATION : bonus d'attaque + DD -->
+    <div class="card" id="spellcasting-panel">
+      <div class="section-title">Incantation</div>
+      <div class="spellcasting-row">
+        <div class="field">
+          <label>Caractéristique d'incantation</label>
+          <select id="spell-ability" onchange="onSpellAbilityChange(this.value)">
+            <option value="auto">Auto (selon la classe)</option>
+            <option value="for">Force</option>
+            <option value="dex">Dextérité</option>
+            <option value="con">Constitution</option>
+            <option value="int">Intelligence</option>
+            <option value="sag">Sagesse</option>
+            <option value="cha">Charisme</option>
+          </select>
+        </div>
+        <div class="stat-box">
+          <label>Bonus d'attaque</label>
+          <input class="stat-score-input" type="text" inputmode="numeric" id="spell-atk" placeholder="—" oninput="onSpellStatInput('atk',this)" onblur="refreshSpellcasting(true)">
+          <div class="spell-stat-hint" id="spell-atk-hint"></div>
+        </div>
+        <div class="stat-box">
+          <label>DD de sauvegarde</label>
+          <input class="stat-score-input" type="text" inputmode="numeric" id="spell-dc" placeholder="—" oninput="onSpellStatInput('dc',this)" onblur="refreshSpellcasting(true)">
+          <div class="spell-stat-hint" id="spell-dc-hint"></div>
+        </div>
       </div>
     </div>
     <!-- SPELL SLOTS BG3 STYLE -->
@@ -1636,6 +1669,61 @@ const _renderSpellsByLevelBase=renderSpellsByLevel;
 renderSpellsByLevel=function(){_renderSpellsByLevelBase();refreshPrepCounter();};
 const _updateStatsBase=updateStats;
 updateStats=function(){_updateStatsBase();refreshPrepCounter();};
+// ═══════════════════════════════════════════
+// INCANTATION : bonus d'attaque de sort + DD de sauvegarde
+// (calcul auto, modifiable à la main)
+// ═══════════════════════════════════════════
+const SPELL_ABILITY_BY_CLASS={Artificier:'int',Barbare:'con',Barde:'cha',Clerc:'sag',Druide:'sag',Ensorceleur:'cha',Guerrier:'int',Magicien:'int',Moine:'sag',Occultiste:'cha',Paladin:'cha','Rôdeur':'sag',Roublard:'int'};
+let spellAbilityChoice='auto', spellAtkOverride=null, spellDcOverride=null;
+
+function getSpellAutoValues(){
+  const key=spellAbilityChoice!=='auto'?spellAbilityChoice:SPELL_ABILITY_BY_CLASS[document.getElementById('char-class').value];
+  if(!key)return null;
+  const prof=getProfBonus(+document.getElementById('char-level').value||1);
+  const mod=getMod(getScores()[key]);
+  return {atk:prof+mod, dc:8+prof+mod};
+}
+function fmtBonus(n){return (n>=0?'+':'')+n;}
+function refreshSpellcasting(force){
+  if(!document.getElementById('spellcasting-panel'))return;
+  const auto=getSpellAutoValues();
+  const sel=document.getElementById('spell-ability');
+  if(sel&&(force||document.activeElement!==sel))sel.value=spellAbilityChoice;
+  [['atk',spellAtkOverride,auto&&auto.atk,'spell-atk','spell-atk-hint',fmtBonus],
+   ['dc',spellDcOverride,auto&&auto.dc,'spell-dc','spell-dc-hint',String]].forEach(([k,ov,av,inId,hintId,fmt])=>{
+    const input=document.getElementById(inId), hint=document.getElementById(hintId);
+    const hasAuto=typeof av==='number';
+    const shown=ov!==null?ov:(hasAuto?av:null);
+    if(force||document.activeElement!==input)input.value=shown===null?'':fmt(shown);
+    if(ov!==null){
+      hint.className='spell-stat-hint modified';
+      hint.innerHTML='modifié'+(hasAuto?' (auto '+fmt(av)+')':'')+'<button class="btn btn-ghost btn-xs" onclick="resetSpellStat(\''+k+'\')">↺ auto</button>';
+    } else {
+      hint.className='spell-stat-hint';
+      hint.textContent=hasAuto?'auto':'choisir une caractéristique';
+    }
+  });
+}
+function onSpellStatInput(which,el){
+  const n=parseInt(el.value.trim(),10);
+  const val=isNaN(n)?null:n;
+  if(which==='atk')spellAtkOverride=val; else spellDcOverride=val;
+  refreshSpellcasting();
+  saveChar();
+}
+function resetSpellStat(which){
+  if(which==='atk')spellAtkOverride=null; else spellDcOverride=null;
+  refreshSpellcasting(true);
+  saveChar();
+}
+function onSpellAbilityChange(v){
+  spellAbilityChoice=v;
+  refreshSpellcasting(true);
+  saveChar();
+}
+// Branchement sur la fonction existante : mise à jour auto quand la classe, le niveau ou une caractéristique change
+const _updateStatsForSpellcasting=updateStats;
+updateStats=function(){_updateStatsForSpellcasting();refreshSpellcasting();};
   function renderBG3Slots(){const isOccultiste = document.getElementById('char-class').value === 'Occultiste';
   const container = document.getElementById('bg3-slots-display');
   if(!container) return;
@@ -1955,7 +2043,7 @@ function _saveChar(){
     hp:{max:g('hp-max'),current:g('hp-current'),temp:g('hp-temp')},
     combat:{ac:g('char-ac'),speed:g('char-speed'),hdr:g('hit-dice-remaining')},
     skillProfs:charData.skillProfs||{}, saveProfs:charData.saveProfs||{},
-    deathSaves, attacksList, equipList, abilitiesList, knownSpells, spellSlotState, prepBonus,
+    deathSaves, attacksList, equipList, abilitiesList, knownSpells, spellSlotState, spellAbilityChoice, spellAtkOverride, spellDcOverride, prepBonus,
     notes:{traits:g('char-traits'),ideals:g('char-ideals'),bonds:g('char-bonds'),flaws:g('char-flaws'),notes:g('char-notes')}
   };
   charData={...charData,...data};
@@ -1981,7 +2069,7 @@ function loadCharData(){
     equipList=data.equipList||[]; renderEquip();
 abilitiesList=data.abilitiesList||[]; renderAbilities();
     knownSpells=data.knownSpells||[];
-    spellSlotState=data.spellSlotState||{}; prepBonus=+data.prepBonus||0;
+    spellSlotState=data.spellSlotState||{}; spellAbilityChoice=data.spellAbilityChoice||'auto'; spellAtkOverride=data.spellAtkOverride!=null?+data.spellAtkOverride:null; spellDcOverride=data.spellDcOverride!=null?+data.spellDcOverride:null; prepBonus=+data.prepBonus||0;
     if(data.notes){set('char-traits',data.notes.traits);set('char-ideals',data.notes.ideals);set('char-bonds',data.notes.bonds);set('char-flaws',data.notes.flaws);set('char-notes',data.notes.notes);}
     onClassChange(); updateHPDisplay(); renderSpellsByLevel();
     const cn=document.getElementById('topbar-char-name');
