@@ -165,6 +165,55 @@ body{font-family:var(--font-body);background:#0d0a05;color:var(--ink);min-height
 .spell-stat-hint.modified{color:var(--gold);}
 .spell-stat-hint button{margin-left:.3rem;}
 @media(max-width:480px){.spellcasting-row{grid-template-columns:1fr 1fr;}.spellcasting-row .field{grid-column:1/-1;}}
+/* Barres du haut toujours visibles : seul le contenu défile */
+#screen-player.active,#screen-mj.active,#screen-viewer.active{height:100vh;height:100dvh;min-height:0;overflow:hidden;}
+#screen-player .tab-content,#screen-mj .tab-content{min-height:0;}
+#screen-viewer>div:last-child{flex:1;min-height:0;overflow-y:auto;}
+/* Fiche joueur en lecture seule (vue MJ) */
+#mj-players-overview .card{cursor:pointer;transition:border-color .15s;}
+#mj-players-overview .card:hover{border-color:var(--gold);}
+.sheet-modal-box{position:relative;background:var(--parchment);border:2px solid var(--gold);border-radius:10px;width:min(920px,96vw);max-height:92vh;max-height:92dvh;overflow-y:auto;padding:1rem 1.25rem 1.25rem;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.sheet-close{position:sticky;top:0;float:right;z-index:2;}
+.sv-head{font-family:var(--font-title);font-size:1.2rem;color:var(--ink);}
+.sv-ro{display:inline-block;font-family:var(--font-title);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#ffd0d0;border-radius:3px;padding:1px 6px;margin-left:.5rem;vertical-align:middle;}
+.sv-sub{font-family:var(--font-body);font-style:italic;color:var(--ink3);font-size:.92rem;margin-bottom:.6rem;}
+.sv-title{font-family:var(--font-title);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:.25rem;margin:.9rem 0 .5rem;}
+.sv-chips{display:flex;flex-wrap:wrap;gap:.4rem;}
+.sv-chip{font-family:var(--font-body);font-size:.88rem;background:var(--parchment2);border:1px solid var(--border);border-radius:var(--radius);padding:.2rem .55rem;color:var(--ink2);}
+.sv-chip b{font-family:var(--font-title);color:var(--ink);margin-left:.25rem;}
+.sv-hpbar{height:7px;background:var(--parchment3);border-radius:4px;overflow:hidden;margin-top:.45rem;}
+.sv-hpbar>div{height:100%;}
+.sv-scores{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;}
+.sv-score{background:var(--parchment2);border:1px solid var(--border2);border-radius:var(--radius);text-align:center;padding:.35rem .2rem;}
+.sv-score span{display:block;font-family:var(--font-title);font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);}
+.sv-score b{display:block;font-family:var(--font-title);font-size:1.2rem;color:var(--ink);line-height:1.2;}
+.sv-score i{display:block;font-style:normal;font-family:var(--font-title);font-size:.8rem;color:var(--gold);}
+.sv-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem;}
+.sv-cols3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 1.2rem;}
+.sv-line{display:flex;align-items:center;gap:.4rem;padding:.12rem .2rem;font-family:var(--font-body);font-size:.88rem;color:var(--ink2);}
+.sv-line .sv-name{flex:1;}
+.sv-line small{font-family:var(--font-title);font-size:.55rem;color:var(--ink3);margin-left:.25rem;}
+.sv-line .sv-val{font-family:var(--font-title);font-size:.8rem;color:var(--gold);font-weight:600;}
+.sv-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink3);flex-shrink:0;}
+.sv-dot.on{background:var(--gold);border-color:var(--gold);}
+.sv-dot.exp{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 0 2px var(--parchment),0 0 0 3px var(--gold2);}
+.sv-item{background:var(--parchment2);border:1px solid var(--border);border-radius:var(--radius);padding:.35rem .55rem;margin-bottom:.3rem;font-family:var(--font-body);font-size:.9rem;color:var(--ink2);}
+.sv-item.used{opacity:.55;}
+.sv-pre{white-space:pre-wrap;}
+.sv-spell-lvlhead{display:flex;align-items:center;gap:.6rem;margin:.6rem 0 .3rem;font-family:var(--font-title);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);}
+.sv-pips{display:flex;gap:3px;}
+.sv-pip{width:15px;height:15px;border-radius:3px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:1.5px solid var(--gold2);}
+.sv-pip.used{background:rgba(184,134,11,.08);border-color:rgba(184,134,11,.25);}
+.sv-slotcount{font-size:.65rem;color:var(--ink3);}
+details.sv-spell{background:var(--parchment2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.3rem;}
+details.sv-spell summary{cursor:pointer;padding:.3rem .55rem;font-family:var(--font-title);font-size:.78rem;color:var(--ink);}
+details.sv-spell.prep{border-left:3px solid var(--gold);}
+details.sv-spell.unprep summary{opacity:.55;}
+.sv-spell-body{padding:.4rem .6rem .6rem;border-top:1px solid var(--border);font-family:var(--font-body);font-size:.86rem;color:var(--ink2);}
+.sv-spell-meta{font-size:.78rem;color:var(--ink3);margin-bottom:.3rem;}
+.sv-conc{font-size:.65rem;color:var(--red);}
+.sv-empty{padding:2rem;text-align:center;font-family:var(--font-body);font-style:italic;color:var(--ink3);}
+@media(max-width:560px){.sv-scores{grid-template-columns:repeat(3,1fr);}.sv-cols{grid-template-columns:1fr;}.sv-cols3{grid-template-columns:1fr 1fr;}}
 .spell-level-section{margin-bottom:.75rem;}
 .spell-level-header{display:flex;align-items:center;gap:.75rem;padding:.4rem .75rem;background:var(--parchment3);border-radius:var(--radius) var(--radius) 0 0;border:1px solid var(--border2);cursor:pointer;}
 .spell-level-header:hover{background:var(--parchment2);}
@@ -736,7 +785,7 @@ body{font-family:var(--font-body);background:#0d0a05;color:var(--ink);min-height
   </div>
   <!-- TAB FICHES -->
   <div id="mj-tab-fiches" class="tab-content">
-    <div class="view-only-banner">📜 Fiches joueurs — mise à jour en direct</div>
+    <div class="view-only-banner">📜 Fiches joueurs — cliquez sur un joueur pour ouvrir sa fiche (lecture seule)</div>
     <div id="mj-players-overview" style="margin-top:1rem"></div>
   </div>
 </div>
@@ -1724,6 +1773,161 @@ function onSpellAbilityChange(v){
 // Branchement sur la fonction existante : mise à jour auto quand la classe, le niveau ou une caractéristique change
 const _updateStatsForSpellcasting=updateStats;
 updateStats=function(){_updateStatsForSpellcasting();refreshSpellcasting();};
+  // ═══════════════════════════════════════════
+// JOUEURS : ne plus voir les PV des monstres dans l'initiative
+// ═══════════════════════════════════════════
+const _renderCombatReadonlyBase=renderCombatReadonly;
+renderCombatReadonly=function(){
+  _renderCombatReadonlyBase();
+  ['player-combat-view','viewer-combat-view'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.querySelectorAll('.combatant-row').forEach(row=>{
+      if(row.querySelector('.type-monster')){
+        const hp=row.querySelector('.hp-tracker');
+        if(hp)hp.remove();
+      }
+    });
+  });
+};
+
+// ═══════════════════════════════════════════
+// MJ : ouvrir la fiche complète d'un joueur (lecture seule)
+// ═══════════════════════════════════════════
+const sheetCache={}, sheetListening={};
+let openSheetSlot=null;
+function escSheet(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function svSigned(n){return (n>=0?'+':'')+n;}
+function svArr(x){return Array.isArray(x)?x:(x?Object.values(x):[]);}
+function ensureSheetModal(){
+  if(document.getElementById('sheet-modal'))return;
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="sheet-modal" class="modal-overlay" onclick="if(event.target===this)closeSheetViewer()">'+
+      '<div class="sheet-modal-box">'+
+        '<button class="btn btn-ghost btn-sm sheet-close" onclick="closeSheetViewer()">✕ Fermer</button>'+
+        '<div id="sheet-modal-body"></div>'+
+      '</div></div>');
+}
+function openSheetViewer(slot){
+  ensureSheetModal();
+  openSheetSlot=slot;
+  document.getElementById('sheet-modal').classList.add('open');
+  if(!sheetListening[slot]){
+    sheetListening[slot]=true;
+    fbListen('chars/'+slot,data=>{
+      sheetCache[slot]=data;
+      if(openSheetSlot===slot)renderSheetViewer(slot);
+    });
+  }
+  renderSheetViewer(slot);
+}
+function closeSheetViewer(){
+  openSheetSlot=null;
+  const m=document.getElementById('sheet-modal');
+  if(m)m.classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  if(currentRole!=='mj')return;
+  const card=e.target.closest('#mj-players-overview .card');
+  if(card&&card.id.indexOf('mj-card-')===0)openSheetViewer(card.id.replace('mj-card-',''));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheetViewer();});
+
+function renderSheetViewer(slot){
+  const body=document.getElementById('sheet-modal-body');
+  if(!body)return;
+  const d=sheetCache[slot];
+  if(d===undefined){body.innerHTML='<div class="sv-empty">Chargement…</div>';return;}
+  if(!d){body.innerHTML='<div class="sv-empty">Ce joueur n\'a pas encore de fiche.</div>';return;}
+  const box=body.parentElement, scroll=box.scrollTop;
+  const lvl=+d.level||1, prof=getProfBonus(lvl);
+  const keys=['for','dex','con','int','sag','cha'];
+  const names={for:'Force',dex:'Dextérité',con:'Constitution',int:'Intelligence',sag:'Sagesse',cha:'Charisme'};
+  const S=d.scores||{}, sc={};
+  keys.forEach(k=>{sc[k]=+S[k]||10;});
+  const hp=d.hp||{}, cb=d.combat||{};
+  const cur=+hp.current||0, max=+hp.max||0, temp=+hp.temp||0;
+  const pct=max?Math.max(0,Math.min(100,cur/max*100)):0;
+  const hpClr=pct>50?'var(--green2)':pct>25?'var(--gold)':'var(--red2)';
+  const percLvl=(d.skillProfs&&d.skillProfs['Perception'])||0;
+  const passive=10+getMod(sc.sag)+(percLvl===1?prof:percLvl===2?prof*2:0);
+  const diceType=HIT_DICE[d.class]?lvl+HIT_DICE[d.class]:'—';
+  const hdr=(cb.hdr!==undefined&&cb.hdr!=='')?cb.hdr:lvl;
+  const chips=[['CA',cb.ac||'?'],['Initiative',svSigned(getMod(sc.dex))],['Vitesse',(cb.speed||'?')+' m'],['Maîtrise',svSigned(prof)],['Perception passive',passive],['Dés de vie',hdr+' / '+diceType]]
+    .map(([l,v])=>'<span class="sv-chip">'+l+' <b>'+escSheet(v)+'</b></span>').join('');
+  const ds=d.deathSaves||{};
+  const dsS=svArr(ds.s).filter(Boolean).length, dsF=svArr(ds.f).filter(Boolean).length;
+  const dsHtml=(dsS||dsF)?'<span class="sv-chip">Jets contre la mort : ✔ '+dsS+' / ✖ '+dsF+'</span>':'';
+
+  const clsSaves=SAVE_PROFS[d.class]||[];
+  const attrMap={for:'For',dex:'Dex',con:'Con',int:'Int',sag:'Sag',cha:'Cha'};
+  const saves=SAVES_DATA.map(s=>{
+    const has=clsSaves.includes(attrMap[s.attr])||!!(d.saveProfs&&d.saveProfs[s.name]);
+    const b=getMod(sc[s.attr])+(has?prof:0);
+    return '<div class="sv-line"><span class="sv-dot'+(has?' on':'')+'"></span><span class="sv-name">'+s.name+'</span><span class="sv-val">'+svSigned(b)+'</span></div>';
+  }).join('');
+  const skills=SKILLS_DATA.map(sk=>{
+    const pl=(d.skillProfs&&d.skillProfs[sk.name])||0;
+    const b=getMod(sc[sk.attr])+(pl===1?prof:pl===2?prof*2:0);
+    return '<div class="sv-line"><span class="sv-dot'+(pl===1?' on':pl===2?' exp':'')+'"></span><span class="sv-name">'+sk.name+'<small>'+sk.attr.toUpperCase()+'</small></span><span class="sv-val">'+svSigned(b)+'</span></div>';
+  }).join('');
+
+  const attacks=svArr(d.attacksList).map(a=>'<div class="sv-item"><b>'+escSheet(a.name)+'</b>'+(a.type?' <small>('+escSheet(a.type)+')</small>':'')+' — bonus '+escSheet(a.bonus)+' · dégâts '+escSheet(a.dmg)+'</div>').join('');
+  const abil=svArr(d.abilitiesList).map(a=>'<div class="sv-item'+(a.used?' used':'')+'"><b>'+escSheet(a.name)+'</b>'+(a.used?' <small>(utilisée)</small>':'')+(a.desc?'<div class="sv-pre">'+escSheet(a.desc)+'</div>':'')+'</div>').join('');
+  const equip=svArr(d.equipList).map(e=>'<span class="sv-chip">'+escSheet(e)+'</span>').join('');
+
+  let spellLine='';
+  if(typeof SPELL_ABILITY_BY_CLASS!=='undefined'){
+    const key=(d.spellAbilityChoice&&d.spellAbilityChoice!=='auto')?d.spellAbilityChoice:SPELL_ABILITY_BY_CLASS[d.class];
+    const atkO=d.spellAtkOverride!=null?+d.spellAtkOverride:null, dcO=d.spellDcOverride!=null?+d.spellDcOverride:null;
+    if(key||atkO!==null||dcO!==null){
+      const m=key?getMod(sc[key]):0;
+      const atk=atkO!==null?atkO:(key?prof+m:null), dc=dcO!==null?dcO:(key?8+prof+m:null);
+      spellLine=(atk!==null?'<span class="sv-chip">Attaque de sort <b>'+svSigned(atk)+'</b></span> ':'')+(dc!==null?'<span class="sv-chip">DD des sorts <b>'+dc+'</b></span>':'');
+    }
+  }
+  const known=svArr(d.knownSpells);
+  const prepClass=(typeof PREPARE_CLASSES!=='undefined')&&PREPARE_CLASSES.includes(d.class);
+  const byLvl={};
+  known.forEach(ks=>{const sp=SPELLS_DB.find(s=>s.name===ks.name);if(sp)(byLvl[sp.level]=byLvl[sp.level]||[]).push({ks,sp});});
+  if(prepClass){
+    const n=known.filter(ks=>ks.prepared&&SPELLS_DB.some(s=>s.name===ks.name&&s.level>0)).length;
+    spellLine+=' <span class="sv-chip">Sorts préparés <b>'+n+'</b></span>';
+  }
+  const slotsState=d.spellSlotState||{};
+  const lvlTitle=['Tours de magie','Niveau 1','Niveau 2','Niveau 3','Niveau 4','Niveau 5','Niveau 6','Niveau 7','Niveau 8','Niveau 9'];
+  let spellsHtml='';
+  for(let l=0;l<=9;l++){
+    const list=(byLvl[l]||[]).sort((a,b)=>a.sp.name.localeCompare(b.sp.name));
+    const st=l>0?slotsState[l]:null;
+    const hasSlots=!!(st&&+st.max>0);
+    if(!list.length&&!hasSlots)continue;
+    const pips=hasSlots?'<span class="sv-pips">'+Array.from({length:+st.max},(_,j)=>'<span class="sv-pip'+(j<(+st.used||0)?' used':'')+'"></span>').join('')+'</span><span class="sv-slotcount">'+((+st.max)-(+st.used||0))+'/'+(+st.max)+'</span>':'';
+    spellsHtml+='<div class="sv-spell-lvlhead"><span>'+lvlTitle[l]+'</span>'+pips+'</div>'+list.map(({ks,sp})=>{
+      const mark=prepClass&&l>0?(ks.prepared?' prep':' unprep'):'';
+      return '<details class="sv-spell'+mark+'"><summary>'+escSheet(sp.name)+(ks.active?' <span class="sv-conc">🔴 concentration</span>':'')+'</summary><div class="sv-spell-body"><div class="sv-spell-meta">'+escSheet(sp.school)+' · '+escSheet(sp.castTime)+' · '+escSheet(sp.range)+' · '+escSheet(sp.components)+' · '+escSheet(sp.duration)+'</div>'+escSheet(sp.desc)+'</div></details>';
+    }).join('');
+  }
+  const N=d.notes||{};
+  const notes=[['Traits de personnalité',N.traits],['Idéaux',N.ideals],['Liens',N.bonds],['Défauts',N.flaws],['Notes',N.notes]]
+    .filter(([,v])=>v&&String(v).trim()).map(([l,v])=>'<div class="sv-item"><b>'+l+'</b><div class="sv-pre">'+escSheet(v)+'</div></div>').join('');
+
+  body.innerHTML=
+    '<div class="sv-head">'+escSheet(d.name||'Sans nom')+'<span class="sv-ro">lecture seule</span></div>'+
+    '<div class="sv-sub">'+escSheet([d.race,d.class,'niveau '+lvl,d.background,d.alignment].filter(Boolean).join(' · '))+'</div>'+
+    '<div class="sv-chips"><span class="sv-chip">PV <b style="color:'+hpClr+'">'+cur+' / '+max+'</b>'+(temp?' <small>(+'+temp+' temp.)</small>':'')+'</span>'+chips+dsHtml+'</div>'+
+    '<div class="sv-hpbar"><div style="width:'+pct+'%;background:'+hpClr+'"></div></div>'+
+    '<div class="sv-title">Caractéristiques</div>'+
+    '<div class="sv-scores">'+keys.map(k=>'<div class="sv-score"><span>'+names[k]+'</span><b>'+sc[k]+'</b><i>'+getModStr(sc[k])+'</i></div>').join('')+'</div>'+
+    '<div class="sv-title">Jets de sauvegarde</div><div class="sv-cols3">'+saves+'</div>'+
+    '<div class="sv-title">Compétences</div><div class="sv-cols">'+skills+'</div>'+
+    (attacks?'<div class="sv-title">Attaques</div>'+attacks:'')+
+    (abil?'<div class="sv-title">Capacités</div>'+abil:'')+
+    (equip?'<div class="sv-title">Équipement</div><div class="sv-chips">'+equip+'</div>':'')+
+    ((spellsHtml||spellLine)?'<div class="sv-title">Sorts</div><div class="sv-chips">'+spellLine+'</div>'+spellsHtml:'')+
+    (notes?'<div class="sv-title">Notes</div>'+notes:'');
+  box.scrollTop=scroll;
+}
   function renderBG3Slots(){const isOccultiste = document.getElementById('char-class').value === 'Occultiste';
   const container = document.getElementById('bg3-slots-display');
   if(!container) return;
